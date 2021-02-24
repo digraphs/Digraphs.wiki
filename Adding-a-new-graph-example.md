@@ -71,7 +71,7 @@ AddToDatabase("/data/named-g6.p.gz", "andrews", "correct_g6_string?@Os_etc");
 Make sure you get `true` as output when re-running `AddToDatabase`; this will allow you to verify that the `andrews` name had indeed been unbound and has now been re-written.
 
 ## More sophisticated edits
-For more sophisticated edits, avoid using the `AddToDatabase` cookie cutter function and edit the record manually. To unpickle, run:
+For more sophisticated edits, avoid using the `AddToDatabase` cookie cutter function, and instead edit the record manually. To unpickle, run:
 ```gap
 f := Concatenation(DIGRAPHS_Dir(), "/data/named-g6.p.gz");  # similarly for named-g6-test.p.gz
 f := IO_CompressedFile(f, "r");
