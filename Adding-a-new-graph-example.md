@@ -78,7 +78,7 @@ f := IO_CompressedFile(f, "r");
 r := IO_Unpickle(f);
 IO_Close(f);
 ```
-You are now able to add and delete components manually using e.g. `r.andrews = "g6_string"` or `Unbind(r.andrews)`. To save your changes to `r`, run:
+You are now able to add and delete components manually using e.g. `r.andrews := "g6_string"` or `Unbind(r.andrews)`. To save your changes to `r`, run:
 ```gap
 f := Concatenation(DIGRAPHS_Dir(), "/data/named-g6.p.gz");  # similarly for named-g6-test.p.gz
 f := IO_CompressedFile(f, "w");
