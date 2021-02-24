@@ -36,6 +36,15 @@ AddToDatabase := function(file, name, value)
 end;
 ```
 
+In our example case, we would therefore be running:
+```gap
+AddToDatabase("/data/named-g6.p.gz", "andrews", "QWHG@@__G?@@s@sOC?CD_p@??@?");
+```
+or, if we have the graph saved as `G`, we can do
+```gap
+AddToDatabase("/data/named-g6.p.gz", "andrews", Graph6String(G));
+```
+
 ## Updating the graphs test database
 The graphs test database is a record stored in the compressed file `/data/named-g6-test.p.gz`. The component names are the same as for the main database. But the value of each component, rather than a Graph6 string, is itself a record specifying the expected results of applying various functions to `G`. The functions to apply should be the component names, while the expected outputs are set as component values. For example, for our new Andrews Graph `G`, we may assign the following test record:
 ```gap
