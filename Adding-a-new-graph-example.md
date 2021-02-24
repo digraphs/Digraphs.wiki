@@ -58,6 +58,10 @@ This indicates that we have pre-computed the expected outputs `DigraphDiameter(G
 - `name = "andrews"` (the lowercase, no-spaces version of the graph name - make sure this is the same as for the main database you added your graph to in the previous step)
 - `value = r`.
 
+That is:
+```gap
+AddToDatabase("/data/named-g6-test.p.gz", "andrews", r);
+```
 ## Mistakes
 Running the `AddToDatabase` function above will write over the previous version of the database. Before adding your graph, you should make a safe copy of the original `/data/named-g6.p.gz` and `/data/named-g6-test.p.pz` files in case you make a mistake. Alternatively, you can revert to the original version using Git.
 
