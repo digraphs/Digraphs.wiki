@@ -91,3 +91,6 @@ f := IO_CompressedFile(f, "w");
 IO_Pickle(f, r);
 IO_Close(f);
 ```
+
+## Committing the changes
+The Digraphs gitignore includes all `.gz` binary files, so to commit your changes you'll need `git add -f data/named-g6.p.gz` etc.
