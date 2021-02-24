@@ -22,8 +22,10 @@ Adding a graph requires loading the record from the Pickle file, adding a new re
 ```gap
 AddToDatabase := function(file, name, value)
   local r, f;
-  DIGRAPHS_LoadNamedGraph6Strings();
-  r := DIGRAPHS_NamedGraph6String;
+  f := Concatenation(DIGRAPHS_Dir(), file);
+  f := IO_CompressedFile(f, "r");
+  r := IO_Unpickle(f);
+  IO_Close(f);
   if name in RecNames(r) then
     return false;
   fi;
