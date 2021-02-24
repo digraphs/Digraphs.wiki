@@ -44,7 +44,7 @@ r.DigraphDiameter := 5;
 r.NrSpanningTrees := 537944;
 r.IsRegularDigraph := false;
 ```
-This indicates that we have pre-computed the expected outputs `DigraphDiameter(G) = 5`, `NrSpanningTrees(D) = 537944`, and so on. These expected values will be used as tests in the Digraphs package's extreme tests. For the CI tests to pass, at least one expected output per new named graph should be given. Once you have defined your record of expected values `r` as above, add it to the test file by running `AddToDatabase` as in the previous section, but with the following arguments:
+This indicates that we have pre-computed the expected outputs `DigraphDiameter(G) = 5`, `NrSpanningTrees(G) = 537944`, and so on. These expected values will be used as tests in the Digraphs package's extreme tests. For the CI tests to pass, at least one expected output per new named graph should be given. Once you have defined your record of expected values `r` as above, add it to the test file by running `AddToDatabase` as in the previous section, but with the following arguments:
 - `file = "/data/named-g6-test.p.gz"`
 - `name = "andrews"` (the lowercase, no-spaces version of the graph name - make sure this is the same as for the main database you added your graph to in the previous step)
 - `value = r`.
