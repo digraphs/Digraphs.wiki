@@ -115,6 +115,16 @@ build-essential - essential tools for compiling C source code
 autoconf - for configuring make scripts
 libtool - for finding libraries when running `autogen.sh`
 ```
+
+Note: If you want a wider set of tools that can be used with GAP, you might want to run
+```
+sudo apt-get install autoconf build-essential curl git graphviz libtool libgmp-dev texlive-full
+```
+or on a Mac,
+```
+brew install git autoconf automake curl GMP graphviz libtool
+```
+
 You might be wondering now "why don't we just use `apt` to install gap"? Indeed this is possible and will actually work, however we will get the version of GAP that has been packaged by the Ubuntu (or Homebrew or whatever other distribution you use) maintainers. This is usually not the latest version. For example, at time of writing the version of GAP packaged with Ubuntu is 4.8.8 which is almost 5 years old!
 
 We will install GAP in the "home" directory. You are free to use any other directory, if you do so, substitute the `~` in the following commands with whatever base directory you are using.
