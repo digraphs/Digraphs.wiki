@@ -133,11 +133,11 @@ We will install GAP in the "home" directory. You are free to use any other direc
 
 0. Run `cd ~`. This will ensure you are in the home directory, where the rest of the install will occur.
 
-1. Download the current GAP distribution, at time of writing it is 4.12.2, the latest release can be found on the [gap downloads page](https://www.gap-system.org/Releases/), where you can also find the relevant URL which you can substitute in this command:
+1. Download the current GAP distribution, at time of writing it is 4.13.0, the latest release can be found on the [gap downloads page](https://www.gap-system.org/Releases/), where you can also find the relevant URL which you can substitute in this command:
 ```
-curl -L https://github.com/gap-system/gap/releases/download/v4.12.2/gap-4.12.2.tar.gz > gap.tar.gz
+curl -L https://github.com/gap-system/gap/releases/download/v4.13.0/gap-4.13.0.tar.gz > gap.tar.gz
 ```
-the `-L` parameter tells `curl` to follow redirects in case the link doesnt directly lead to a file, the `>` operator at the end redirects the output of the `curl` command into the file `gap.tar.gz`.
+the `-L` parameter tells `curl` to follow redirects in case the link doesn't directly lead to a file, the `>` operator at the end redirects the output of the `curl` command into the file `gap.tar.gz`.
 If all went well you should see output similar to 
 ```
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -151,36 +151,54 @@ and when using the `ls` command to list files in the current directory, you shou
 ```
 tar -xvzf gap.tar.gz
 ```
-if all went well the `ls` command should now reveal a new folder called `gap-4.12.2` (or whatever the relevant version is).
+if all went well the `ls` command should now reveal a new folder called `gap-4.13.0` (or whatever the relevant version is).
 You can now `rm gap.tar.gz` to remove the archive. 
 
 ## Compiling GAP
 
 What we have downloaded is the source code for GAP, it is not yet compiled and so we can't really execute it. To do so we will follow the steps from the [GAP webpage](https://www.gap-system.org/Download/index.html).
 
-1. Change into the gap directory `cd gap-4.12.2`.
+1. Change into the gap directory `cd gap-4.13.0`.
 
 2. Run the configure command `./configure`. This will run a number of tests to figure out e.g. what compiler you are using, what libraries are available and so on, and use this information to create a `Makefile` which will then tell the `make` command how to assemble the sources in the next step.
 
-3. Run the make command `make -j8` replacing the 8 by the number of cores you want to use. The `-j` flag paralellizes the execution which makes it much faster especially on large codebases. If all goes well, make should finish with without errors and running `./bin/gap.sh` gives the GAP prompt.
+3. Run the make command `make -j8` replacing the 8 by the number of cores you want to use. The `-j` flag parallelizes the execution which makes it much faster especially on large codebases. If all goes well, make should finish with without errors and running `./gap` gives the GAP prompt:
 
-4. We are not quite done yet, since some of the optional packages (including `digraphs` and `libsemigroups`) need to be compiled before they can be used. In order to do so run `cd pkg` and `../bin/BuildPackages.sh`. This should now start the quite slow process of compiling all of the packages, feel free to go brew some tea while its chugging along. (Note that if you have moved the GAP directory between steps 3. and 4. then this step might throw an error. Please re-run steps 1-4.)
+```
+ ┌───────┐   GAP 4.13.0 of 2024-03-15
+ │  GAP  │   https://www.gap-system.org
+ └───────┘   Architecture: x86_64-pc-linux-gnu-default64-kv9
+ Configuration:  gmp 6.2.1, GASMAN, readline
+ Loading the library and packages ...
+ Packages:   AClib 1.3.2, Alnuth 3.2.1, AtlasRep 2.1.8, AutPGrp 1.11, Browse 1.8.21, 
+             CaratInterface 2.3.6, CRISP 1.4.6, Cryst 4.1.27, CrystCat 1.1.10, 
+             CTblLib 1.3.9, curlInterface 2.3.2, FactInt 1.6.3, FGA 1.5.0, Forms 1.2.9, 
+             GAPDoc 1.6.7, genss 1.6.8, IO 4.8.2, IRREDSOL 1.4.4, LAGUNA 3.9.6, 
+             orb 4.9.0, Polenta 1.3.10, Polycyclic 2.16, PrimGrp 3.4.4, RadiRoot 2.9, 
+             recog 1.4.2, ResClasses 4.7.3, SmallGrp 1.5.3, Sophus 1.27, SpinSym 1.5.2, 
+             StandardFF 1.0, TomLib 1.2.11, TransGrp 3.6.5, utils 0.85
+ Try '??help' for help. See also '?copyright', '?cite' and '?authors'
+gap> 
 
-5. To test the package compilation, run `../bin/gap.sh` and within the GAP prompt write `LoadPackage("semigroups");`. If the package loads without errors, the compilation has likely been successful. 
+```
+
+4. We are not quite done yet, since some of the optional packages (including `digraphs` and `libsemigroups`) need to be compiled before they can be used. In order to do so run `cd pkg` and `../bin/BuildPackages.sh --parallel`. This should now start the quite slow process of compiling all of the packages, feel free to go brew some tea while its chugging along. (Note that if you have moved the GAP directory between steps 3. and 4. then this step might throw an error. Please re-run steps 1-4.)
+
+5. To test the package compilation, run `../gap` and within the GAP prompt write `LoadPackage("digraphs");`. If the package loads without errors, the compilation has likely been successful. To test things further you could run `DigraphsTestInstall();` within GAP, which runs a set of tests 
 
 ## Aliasing the GAP executable
 
-We now have compiled GAP, but running `gap` in the shell produces errors. We will solve this by creating an alias to the `gap.sh` script.
+We now have compiled GAP, but typing `gap` in the shell from an arbitrary directory wont work. We will solve this by creating an alias to the `gap` executable.
 
 1. To do so run (one a Mac substitute `.zshrc` for `.bashrc`)
 ```
-echo "alias gap=~/gap-4.12.2/bin/gap.sh" >> ~/.bashrc
+echo "alias gap=~/gap-4.13.0/gap" >> ~/.bashrc
 ```
-This will append the line `alias gap=~/gap-4.12.2/bin/gap.sh` to your `bash` (or `zsh` on Mac) configuration file which will tell the terminal what we mean by the `gap` command.
+This will append the line `alias gap=~/gap-4.13.0/gap` to your `bash` (or `zsh` on Mac) configuration file which will tell the terminal what we mean by the `gap` command.
 
 2. You can now either restart the terminal or source the new bashrc with `source ~/.bashrc`, this will load the configuration.
 
-3. Test by runnin the `gap` command in your terminal.
+3. Test by running the `gap` command in your terminal.
 
 # Installing the development version of the Digraphs package
 
